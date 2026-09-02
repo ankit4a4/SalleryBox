@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard · SalleryBox</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="manifest" href="../../manifest-admin.json" />
+  <meta name="theme-color" content="#FF0000" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SalleryBox Admin" />
+</head>
+<body class="admin-shell">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h2>SalleryBox Admin</h2>
+      <nav>
+        <button type="button" class="admin-nav-link active" data-section="overview">Dashboard</button>
+        <button type="button" class="admin-nav-link" data-section="employees">Employees</button>
+        <button type="button" class="admin-nav-link" data-section="attendance">Attendance</button>
+        <button type="button" class="admin-nav-link" data-section="leave">Leave</button>
+        <button type="button" class="admin-nav-link" data-section="payroll">Payroll</button>
+        <button type="button" class="admin-nav-link" data-section="settings">Company Settings</button>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 id="section-title">Dashboard</h1>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button type="button" class="btn-outline btn-install" id="install-app-btn" style="display:none;">Install App</button>
+          <span class="user-info" id="user-info" style="margin:0; padding:8px 12px;">Loading...</span>
+          <button type="button" class="btn-logout" id="logout-btn">Log Out</button>
+        </div>
+      </div>
+
+      <!-- ===== Overview / Dashboard section ===== -->
+      <section class="admin-section" data-section-panel="overview">
+        <div class="dash-hero">
+          <div class="dash-hero-liquid">
+            <div class="liquid-fill" id="attendance-liquid">
+              <div class="liquid-fill__level" id="attendance-liquid-level">
+                <div class="liquid-fill__blob liquid-fill__blob--1"></div>
+                <div class="liquid-fill__blob liquid-fill__blob--2"></div>
+              </div>
+              <div class="liquid-fill__ring"></div>
+              <div class="liquid-fill__readout">
+                <span class="liquid-fill__percent" id="attendance-liquid-percent">–</span>
+                <span class="liquid-fill__caption">Present Today</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-hero-side">
+            <button type="button" class="dash-pill dash-pill--present" id="dash-pill-present" title="View who's present">
+              <span class="dash-pill-icon">✓</span>
+              <span class="dash-pill-text">
+                <span class="dash-pill-num" id="dash-num-present">–</span>
+                <span class="dash-pill-label">Present</span>
+              </span>
+            </button>
+            <button type="button" class="dash-pill dash-pill--late" id="dash-pill-late" title="View who's late">
+              <span class="dash-pill-icon">⏱</span>
+              <span class="dash-pill-text">
+                <span class="dash-pill-num" id="dash-num-late">–</span>
+                <span class="dash-pill-label">Late</span>
+              </span>
+            </button>
+            <button type="button" class="dash-pill dash-pill--leave" id="dash-pill-leave" title="View who's on leave">
+              <span class="dash-pill-icon">☾</span>
+              <span class="dash-pill-text">
+                <span class="dash-pill-num" id="dash-num-leave">–</span>
+                <span class="dash-pill-label">On Leave</span>
+              </span>
+            </button>
+            <button type="button" class="dash-pill dash-pill--absent" id="dash-pill-absent" title="View who's absent">
+              <span class="dash-pill-icon">✕</span>
+              <span class="dash-pill-text">
+                <span class="dash-pill-num" id="dash-num-absent">–</span>
+                <span class="dash-pill-label">Absent</span>
+              </span>
+            </button>
+            <div class="dash-window-note" id="dash-window-note"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total Employees</div><div class="stat-value">–</div></div>
+        </div>
+        <div class="panel" id="attendance-note-panel" style="display:none;">
+          <p class="empty-state">Attendance tracking isn't set up yet. These figures will populate once the attendance module is live.</p>
+        </div>
+      </section>
+
+      <!-- ===== Employees section ===== -->
+      <section class="admin-section" data-section-panel="employees" style="display:none;">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Employees</h2>
+            <button type="button" class="btn-secondary" id="add-employee-btn">+ Add Employee</button>
+          </div>
+
+          <div class="filters-row">
+            <input type="text" id="employee-search" placeholder="Search by name, email, employee ID, or mobile..." />
+            <select id="employee-department-filter">
+              <option value="">All departments</option>
+            </select>
+            <select id="employee-status-filter">
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee ID</th>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Department</th>
+                  <th>Designation</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employee-table-body">
+                <tr><td colspan="7" class="empty-state">Loading employees...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-row" id="pagination-row"></div>
+        </div>
+      </section>
+
+      <!-- ===== Attendance section ===== -->
+      <section class="admin-section" data-section-panel="attendance" style="display:none;">
+        <div class="panel">
+          <div class="panel-header"><h2>Attendance Records</h2></div>
+
+          <div class="filters-row">
+            <input type="date" id="attendance-date-filter" />
+            <input type="text" id="attendance-employee-filter" placeholder="Employee ID..." />
+            <input type="text" id="attendance-department-filter" placeholder="Department..." />
+            <button type="button" class="btn-secondary" id="attendance-filter-apply">Apply</button>
+            <button type="button" class="btn-secondary" id="attendance-filter-clear">Clear</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th><th>Date</th><th>In</th><th>Out</th><th>Hours</th><th>Break</th><th>Status</th><th>Distance (In/Out)</th><th>Selfies</th>
+                </tr>
+              </thead>
+              <tbody id="admin-attendance-tbody">
+                <tr><td colspan="9">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-row" id="attendance-pagination-row"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Correction Requests</h2></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Employee</th><th>Date</th><th>Reason</th><th>Requested Change</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="admin-corrections-tbody">
+                <tr><td colspan="6">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Leave Management section ===== -->
+      <section class="admin-section" data-section-panel="leave" style="display:none;">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Leave Requests</h2>
+            <div id="leave-counts" style="font-size:12px; color:#5f6a76;"></div>
+          </div>
+
+          <div class="filters-row">
+            <select id="leave-status-filter">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select id="leave-type-filter"><option value="">All leave types</option></select>
+            <input type="text" id="leave-employee-filter" placeholder="Employee ID (Mongo id)..." />
+            <button type="button" class="btn-secondary" id="leave-filter-apply">Apply</button>
+            <button type="button" class="btn-secondary" id="leave-filter-clear">Clear</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Employee</th><th>Type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Status</th><th>Remark</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="leave-requests-tbody">
+                <tr><td colspan="8">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-row" id="leave-requests-pagination-row"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Leave Types</h2>
+            <button type="button" class="btn-secondary" id="add-leave-type-btn">+ Add Leave Type</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Name</th><th>Annual Allocation</th><th>Paid</th><th>Requires Approval</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="leave-types-tbody">
+                <tr><td colspan="6">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Company Holidays</h2>
+            <button type="button" class="btn-secondary" id="add-holiday-btn">+ Add Holiday</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Date</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="holidays-tbody">
+                <tr><td colspan="5">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Leave Balances</h2></div>
+          <div class="filters-row">
+            <input type="text" id="balance-employee-filter" placeholder="Employee ID (Mongo id)..." />
+            <select id="balance-type-filter"><option value="">All leave types</option></select>
+            <input type="number" id="balance-year-filter" placeholder="Year" style="max-width:120px;" />
+            <button type="button" class="btn-secondary" id="balance-filter-apply">Apply</button>
+            <button type="button" class="btn-secondary" id="balance-filter-clear">Clear</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Employee</th><th>Type</th><th>Year</th><th>Allocated</th><th>Used</th><th>Pending</th><th>Remaining</th><th>Actions</th></tr></thead>
+              <tbody id="leave-balances-tbody">
+                <tr><td colspan="8">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Payroll section ===== -->
+      <section class="admin-section" data-section-panel="payroll" style="display:none;">
+        <div class="panel">
+          <div class="panel-header"><h2>Payroll Summary</h2></div>
+          <div class="filters-row">
+            <input type="number" id="payroll-summary-year" placeholder="Year" style="max-width:110px;" />
+            <select id="payroll-summary-month">
+              <option value="">Month</option>
+            </select>
+            <button type="button" class="btn-secondary" id="payroll-summary-load">Load Summary</button>
+          </div>
+          <div class="stats-grid" id="payroll-stats-grid">
+            <div class="stat-card"><div class="stat-label">Total Employees</div><div class="stat-value">–</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Generate Monthly Payroll</h2></div>
+          <div class="filters-row">
+            <input type="number" id="generate-year" placeholder="Year" style="max-width:110px;" />
+            <select id="generate-month"><option value="">Month</option></select>
+            <button type="button" class="btn-primary" style="width:auto;" id="generate-payroll-btn">Generate Payroll</button>
+          </div>
+          <p id="generate-payroll-result" style="font-size:13px; color:#5f6a76;"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Payroll Records</h2></div>
+          <div class="filters-row">
+            <input type="number" id="payroll-filter-year" placeholder="Year" style="max-width:110px;" />
+            <select id="payroll-filter-month"><option value="">All months</option></select>
+            <select id="payroll-filter-status">
+              <option value="">All statuses</option>
+              <option value="draft">Draft</option>
+              <option value="generated">Generated</option>
+              <option value="finalized">Finalized</option>
+              <option value="paid">Paid</option>
+            </select>
+            <input type="text" id="payroll-filter-department" placeholder="Department..." />
+            <button type="button" class="btn-secondary" id="payroll-filter-apply">Apply</button>
+            <button type="button" class="btn-secondary" id="payroll-filter-clear">Clear</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Employee</th><th>Period</th><th>Gross</th><th>Deductions</th><th>Net</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="payroll-tbody">
+                <tr><td colspan="7" class="empty-state">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-row" id="payroll-pagination-row"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Salary Management</h2></div>
+          <div class="filters-row">
+            <input type="text" id="salary-employee-id" placeholder="Employee ID (Mongo id)..." />
+            <button type="button" class="btn-secondary" id="salary-load-btn">Load</button>
+          </div>
+          <div id="salary-current-box" class="empty-state">Enter an employee ID and click Load.</div>
+
+          <h3 style="margin-top:18px; font-size:14px;">Set / Revise Salary</h3>
+          <div class="alert alert-error" id="salary-form-error"></div>
+          <div class="alert alert-success" id="salary-form-success"></div>
+          <form id="salary-form">
+            <div class="modal-grid">
+              <div class="form-group">
+                <label for="salary-basic">Basic Salary *</label>
+                <input type="number" min="0" step="any" id="salary-basic" required />
+              </div>
+              <div class="form-group">
+                <label for="salary-effective-from">Effective From</label>
+                <input type="date" id="salary-effective-from" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="salary-allowances">Allowances (name:amount, comma-separated)</label>
+              <input type="text" id="salary-allowances" placeholder="HRA:5000, Other:1500" />
+            </div>
+            <div class="form-group">
+              <label for="salary-deductions">Recurring Deductions (name:amount, comma-separated)</label>
+              <input type="text" id="salary-deductions" placeholder="PF:1800, Tax:1000" />
+            </div>
+            <div class="form-group">
+              <label for="salary-reason">Reason</label>
+              <input type="text" id="salary-reason" maxlength="300" />
+            </div>
+            <button type="submit" class="btn-primary" style="width:auto;">Save Salary</button>
+          </form>
+
+          <h3 style="margin-top:18px; font-size:14px;">Salary History</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Effective From</th><th>Basic</th><th>Allowances</th><th>Deductions</th><th>Reason</th></tr></thead>
+              <tbody id="salary-history-tbody">
+                <tr><td colspan="5" class="empty-state">No employee loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Company settings section ===== -->
+      <section class="admin-section" data-section-panel="settings" style="display:none;">
+        <div class="panel" style="max-width:520px;">
+          <div class="panel-header"><h2>Company Settings</h2></div>
+          <div class="alert alert-error" id="settings-error"></div>
+          <div class="alert alert-success" id="settings-success"></div>
+          <form id="settings-form">
+            <div class="form-group">
+              <label for="settings-company-name">Company Name</label>
+              <input type="text" id="settings-company-name" name="companyName" required />
+            </div>
+            <div class="form-group">
+              <label for="settings-office-address">Office Address</label>
+              <input type="text" id="settings-office-address" name="officeAddress" />
+            </div>
+            <div class="modal-grid">
+              <div class="form-group">
+                <label for="settings-lat">Office Latitude</label>
+                <input type="number" step="any" id="settings-lat" name="officeLatitude" />
+              </div>
+              <div class="form-group">
+                <label for="settings-lng">Office Longitude</label>
+                <input type="number" step="any" id="settings-lng" name="officeLongitude" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="settings-radius">Allowed Attendance Radius (meters)</label>
+              <input type="number" min="0" step="any" id="settings-radius" name="allowedRadiusMeters" />
+            </div>
+
+            <h3 class="settings-subhead">Attendance Timing</h3>
+            <div class="modal-grid">
+              <div class="form-group">
+                <label for="settings-late-hour">Login Due By — Hour</label>
+                <input type="number" min="0" max="23" id="settings-late-hour" name="lateAfterHour" />
+              </div>
+              <div class="form-group">
+                <label for="settings-late-minute">Login Due By — Minute</label>
+                <input type="number" min="0" max="59" id="settings-late-minute" name="lateAfterMinute" />
+              </div>
+            </div>
+            <p class="field-hint">Employees who check in after this time are marked <strong>Late</strong>. Check-in is open from 9:30 AM as usual.</p>
+
+            <div class="modal-grid">
+              <div class="form-group">
+                <label for="settings-checkout-from-hour">Check-out Window — From</label>
+                <input type="number" min="0" max="23" id="settings-checkout-from-hour" name="checkOutFromHour" placeholder="Hour" />
+              </div>
+              <div class="form-group">
+                <label for="settings-checkout-from-minute">&nbsp;</label>
+                <input type="number" min="0" max="59" id="settings-checkout-from-minute" name="checkOutFromMinute" placeholder="Minute" />
+              </div>
+              <div class="form-group">
+                <label for="settings-checkout-to-hour">Check-out Window — To</label>
+                <input type="number" min="0" max="23" id="settings-checkout-to-hour" name="checkOutToHour" placeholder="Hour" />
+              </div>
+              <div class="form-group">
+                <label for="settings-checkout-to-minute">&nbsp;</label>
+                <input type="number" min="0" max="59" id="settings-checkout-to-minute" name="checkOutToMinute" placeholder="Minute" />
+              </div>
+            </div>
+            <p class="field-hint">Shown to employees as the expected check-out window (not enforced automatically).</p>
+
+            <button type="submit" class="btn-primary">Save Settings</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Dashboard: "who's present/late/on leave/absent" popup ===== -->
+  <div class="modal-overlay" id="dash-people-modal-overlay">
+    <div class="modal-box modal-box--people">
+      <h2 id="dash-people-modal-title">Present Today</h2>
+      <div class="dash-people-list" id="dash-people-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="dash-people-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Add / Edit employee modal ===== -->
+  <div class="modal-overlay" id="employee-modal-overlay">
+    <div class="modal-box">
+      <h2 id="employee-modal-title">Add Employee</h2>
+      <div class="alert alert-error" id="employee-form-error"></div>
+      <form id="employee-form">
+        <input type="hidden" id="employee-id" />
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="employee-fullName">Full Name *</label>
+            <input type="text" id="employee-fullName" required />
+          </div>
+          <div class="form-group">
+            <label for="employee-mobile">Mobile Number *</label>
+            <input type="tel" id="employee-mobile" placeholder="+911234567890" required />
+          </div>
+          <div class="form-group">
+            <label for="employee-email">Email</label>
+            <input type="email" id="employee-email" />
+          </div>
+          <div class="form-group">
+            <label for="employee-employeeCode">Employee Code (optional)</label>
+            <input type="text" id="employee-employeeCode" placeholder="e.g. EMP-0001 — leave blank if not used" />
+          </div>
+          <div class="form-group">
+            <label for="employee-department">Department</label>
+            <input type="text" id="employee-department" />
+          </div>
+          <div class="form-group">
+            <label for="employee-designation">Designation</label>
+            <input type="text" id="employee-designation" />
+          </div>
+          <div class="form-group">
+            <label for="employee-manager">Manager</label>
+            <select id="employee-manager"><option value="">None</option></select>
+          </div>
+          <div class="form-group">
+            <label for="employee-salary">Salary</label>
+            <input type="number" min="0" step="any" id="employee-salary" />
+          </div>
+          <div class="form-group">
+            <label for="employee-dob">Date of Birth</label>
+            <input type="date" id="employee-dob" />
+          </div>
+          <div class="form-group">
+            <label for="employee-doj">Joining Date</label>
+            <input type="date" id="employee-doj" />
+          </div>
+          <div class="form-group full-width">
+            <label for="employee-address-line1">Address</label>
+            <input type="text" id="employee-address-line1" placeholder="Address line" />
+          </div>
+          <div class="form-group">
+            <label for="employee-address-city">City</label>
+            <input type="text" id="employee-address-city" />
+          </div>
+          <div class="form-group">
+            <label for="employee-address-state">State</label>
+            <input type="text" id="employee-address-state" />
+          </div>
+          <div class="form-group">
+            <label for="employee-emergency-name">Emergency Contact Name</label>
+            <input type="text" id="employee-emergency-name" />
+          </div>
+          <div class="form-group">
+            <label for="employee-emergency-phone">Emergency Contact Phone</label>
+            <input type="tel" id="employee-emergency-phone" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="employee-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;" id="employee-modal-save">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Leave Type modal ===== -->
+  <div class="modal-overlay" id="leave-type-modal-overlay">
+    <div class="modal-box">
+      <h2 id="leave-type-modal-title">Add Leave Type</h2>
+      <div class="alert alert-error" id="leave-type-form-error"></div>
+      <form id="leave-type-form">
+        <input type="hidden" id="leave-type-id" />
+        <div class="form-group">
+          <label for="leave-type-name">Name *</label>
+          <input type="text" id="leave-type-name" required />
+        </div>
+        <div class="form-group">
+          <label for="leave-type-description">Description</label>
+          <input type="text" id="leave-type-description" />
+        </div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="leave-type-allocation">Annual Allocation (days) *</label>
+            <input type="number" min="0" step="1" id="leave-type-allocation" required />
+          </div>
+          <div class="form-group">
+            <label for="leave-type-paid">Paid</label>
+            <select id="leave-type-paid"><option value="true">Yes</option><option value="false">No (Unpaid)</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="leave-type-requires-approval">Requires Approval</label>
+          <select id="leave-type-requires-approval"><option value="true">Yes</option><option value="false">No</option></select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="leave-type-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;">Save Leave Type</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Holiday modal ===== -->
+  <div class="modal-overlay" id="holiday-modal-overlay">
+    <div class="modal-box">
+      <h2 id="holiday-modal-title">Add Holiday</h2>
+      <div class="alert alert-error" id="holiday-form-error"></div>
+      <form id="holiday-form">
+        <input type="hidden" id="holiday-id" />
+        <div class="form-group">
+          <label for="holiday-name">Name *</label>
+          <input type="text" id="holiday-name" required />
+        </div>
+        <div class="form-group">
+          <label for="holiday-date">Date *</label>
+          <input type="date" id="holiday-date" required />
+        </div>
+        <div class="form-group">
+          <label for="holiday-description">Description</label>
+          <input type="text" id="holiday-description" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="holiday-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;">Save Holiday</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Leave review (approve/reject remark) modal ===== -->
+  <div class="modal-overlay" id="leave-review-modal-overlay">
+    <div class="modal-box">
+      <h2 id="leave-review-modal-title">Review Leave Request</h2>
+      <div class="alert alert-error" id="leave-review-form-error"></div>
+      <form id="leave-review-form">
+        <input type="hidden" id="leave-review-id" />
+        <input type="hidden" id="leave-review-decision" />
+        <div class="form-group">
+          <label for="leave-review-remark">Admin Remark</label>
+          <input type="text" id="leave-review-remark" maxlength="500" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="leave-review-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;" id="leave-review-submit">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Payroll detail modal ===== -->
+  <div class="modal-overlay" id="payroll-detail-modal-overlay">
+    <div class="modal-box" style="max-width:640px;">
+      <h2>Payroll Details</h2>
+      <div id="payroll-detail-body">Loading...</div>
+      <div class="modal-actions" style="flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn-outline" id="payroll-detail-close">Close</button>
+        <button type="button" class="btn-secondary" id="payroll-detail-add-adjustment">+ Add Adjustment</button>
+        <button type="button" class="btn-secondary" id="payroll-detail-finalize">Finalize</button>
+        <button type="button" class="btn-primary" style="width:auto;" id="payroll-detail-mark-paid">Mark Paid</button>
+        <a href="#" target="_blank" class="btn-outline" id="payroll-detail-payslip-link">View Payslip</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Add adjustment modal ===== -->
+  <div class="modal-overlay" id="adjustment-modal-overlay">
+    <div class="modal-box">
+      <h2>Add Payroll Adjustment</h2>
+      <div class="alert alert-error" id="adjustment-form-error"></div>
+      <form id="adjustment-form">
+        <div class="form-group">
+          <label for="adjustment-category">Category *</label>
+          <select id="adjustment-category" required>
+            <option value="earning">Earning</option>
+            <option value="deduction">Deduction</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="adjustment-type">Type *</label>
+          <select id="adjustment-type" required></select>
+        </div>
+        <div class="form-group">
+          <label for="adjustment-amount">Amount *</label>
+          <input type="number" min="0.01" step="any" id="adjustment-amount" required />
+        </div>
+        <div class="form-group">
+          <label for="adjustment-reason">Reason *</label>
+          <input type="text" id="adjustment-reason" maxlength="300" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="adjustment-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/authClient.js"></script>
+  <script src="/js/pwaClient.js"></script>
+  <script src="/js/adminDashboardPage.js"></script>
+  <script src="/js/adminAttendancePage.js"></script>
+  <script src="/js/adminLeavePage.js"></script>
+  <script src="/js/adminPayrollPage.js"></script>
+</body>
+</html>

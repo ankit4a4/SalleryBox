@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Employee Dashboard · SalleryBox</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#FF0000" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SalleryBox" />
+</head>
+<body class="employee-shell">
+  <div class="employee-app">
+    <div class="employee-topbar">
+      <div>
+        <div class="greeting" id="greeting">Hi there</div>
+        <div class="today-date" id="today-date"></div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-outline btn-install" id="install-app-btn" style="display:none;">Install App</button>
+        <button type="button" class="btn-logout" id="logout-btn">Log Out</button>
+      </div>
+    </div>
+
+    <div class="employee-content">
+
+      <!-- ===== Mark Attendance (default tab) ===== -->
+      <section class="employee-tab-panel active" data-tab-panel="attendance">
+        <div class="card attendance-camera-card" id="attendance-camera-card">
+          <h3 id="attendance-camera-title">Mark Attendance</h3>
+
+          <div class="attendance-camera-frame">
+            <video id="attendance-camera-video" autoplay playsinline muted></video>
+            <canvas id="attendance-camera-canvas" style="display:none;"></canvas>
+            <img id="attendance-selfie-preview" style="display:none;" alt="Selfie preview" />
+          </div>
+
+          <p id="attendance-modal-status" class="attendance-modal-status">Requesting camera access...</p>
+
+          <div id="attendance-actions" class="attendance-actions">
+            <button type="button" class="btn-primary" id="check-in-btn">Check In</button>
+            <button type="button" class="btn-primary" id="check-out-btn" style="display:none;">Check Out</button>
+            <button type="button" class="btn-outline" id="attendance-retake-btn" style="display:none;">Retake</button>
+          </div>
+
+          <div class="attendance-actions" id="attendance-break-actions">
+            <button type="button" class="btn-secondary" id="break-start-btn" style="display:none;">Start Break</button>
+            <button type="button" class="btn-secondary" id="break-end-btn" style="display:none;">End Break</button>
+          </div>
+
+          <p id="attendance-error" class="attendance-error" style="display:none;"></p>
+        </div>
+
+        <div class="card" id="attendance-status-card">
+          <h3>Today's Status</h3>
+          <div id="attendance-status-summary">Loading...</div>
+        </div>
+
+        <div class="card">
+          <h3>History</h3>
+          <div id="attendance-history">Loading...</div>
+        </div>
+
+        <div class="card att-calendar-card">
+          <div class="att-cal-head">
+            <button type="button" class="att-cal-nav" id="att-cal-prev" aria-label="Previous month">&#8249;</button>
+            <div class="att-cal-title" id="att-cal-title">–</div>
+            <button type="button" class="att-cal-nav" id="att-cal-next" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="att-cal-weekdays">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div class="att-cal-grid" id="att-cal-grid"></div>
+          <div class="att-cal-legend">
+            <span class="att-cal-legend-item present"><span class="att-cal-legend-dot"></span>Present</span>
+            <span class="att-cal-legend-item absent"><span class="att-cal-legend-dot"></span>Absent</span>
+            <span class="att-cal-legend-item leave"><span class="att-cal-legend-dot"></span>Leave</span>
+            <span class="att-cal-legend-item halfday"><span class="att-cal-legend-dot"></span>Half Day</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Leave ===== -->
+      <section class="employee-tab-panel" data-tab-panel="leave">
+        <div class="card">
+          <h3>Leave Balance</h3>
+          <div id="leave-balance-summary">Loading...</div>
+        </div>
+
+        <div class="card">
+          <div class="panel-header" style="margin-bottom:10px;">
+            <h3 style="margin:0;">My Leave Requests</h3>
+            <button type="button" class="btn-secondary" id="apply-leave-btn">+ Apply Leave</button>
+          </div>
+
+          <div class="leave-toggle" role="tablist">
+            <button type="button" class="leave-toggle-btn active" id="leave-view-pending-btn" data-leave-view="pending">Pending</button>
+            <button type="button" class="leave-toggle-btn" id="leave-view-history-btn" data-leave-view="history">History</button>
+          </div>
+
+          <p id="leave-request-error" class="attendance-error" style="display:none;"></p>
+          <div id="leave-requests-list">Loading...</div>
+        </div>
+
+        <div class="card">
+          <h3>Company Holidays</h3>
+          <div id="holidays-list">Loading...</div>
+        </div>
+      </section>
+
+      <!-- ===== Profile ===== -->
+      <section class="employee-tab-panel" data-tab-panel="profile">
+        <div class="card profile-header-card">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profile-initials">–</div>
+            <button type="button" class="profile-avatar-edit-btn" id="edit-profile-btn" aria-label="Add or update personal details">+</button>
+          </div>
+          <div class="profile-header-name" id="profile-header-name">Loading...</div>
+          <div class="profile-header-sub" id="profile-header-sub"></div>
+        </div>
+
+        <div class="profile-menu-grid">
+          <button type="button" class="profile-menu-card" data-toggle-target="profile-details-section">
+            <span class="profile-menu-icon">👤</span>
+            <span class="profile-menu-label">Profile</span>
+          </button>
+          <button type="button" class="profile-menu-card" data-nav-tab="attendance">
+            <span class="profile-menu-icon">🗓️</span>
+            <span class="profile-menu-label">View Attendance</span>
+          </button>
+          <button type="button" class="profile-menu-card" data-toggle-target="salary-section">
+            <span class="profile-menu-icon">💳</span>
+            <span class="profile-menu-label">Salary &amp; Payslips</span>
+          </button>
+          <button type="button" class="profile-menu-card" data-toggle-target="notifications-section">
+            <span class="profile-menu-icon">🔔</span>
+            <span class="profile-menu-label">Notifications</span>
+            <span class="nav-badge" id="nav-unread-badge" style="display:none;"></span>
+          </button>
+        </div>
+
+        <!-- ---- Profile details (collapsible) ---- -->
+        <div class="card profile-collapsible" id="profile-details-section" style="display:none;">
+          <h3>My Profile</h3>
+          <div id="profile-details">Loading...</div>
+        </div>
+
+        <!-- ---- Salary & Payslips (collapsible; unchanged functionality, moved from its own tab) ---- -->
+        <div class="profile-collapsible" id="salary-section" style="display:none;">
+          <div class="card" id="salary-current-card">
+            <h3>Current Salary</h3>
+            <div id="salary-current-summary">Loading...</div>
+          </div>
+
+          <div class="card">
+            <h3>Salary History</h3>
+            <div id="salary-history-list">Loading...</div>
+          </div>
+
+          <div class="card">
+            <h3>Payslips</h3>
+            <div class="filters-row">
+              <input type="number" id="payslip-year" placeholder="Year" style="max-width:100px;" />
+              <select id="payslip-month"></select>
+              <button type="button" class="btn-secondary" id="payslip-view-btn">View Payslip</button>
+            </div>
+            <div id="payroll-history-list">Loading...</div>
+          </div>
+        </div>
+
+        <!-- ---- Notifications (collapsible; unchanged functionality, moved from Home tab) ---- -->
+        <div class="card profile-collapsible" id="notifications-section" style="display:none;">
+          <div class="panel-header" style="margin-bottom:10px;">
+            <h3 style="margin:0;">Notifications</h3>
+            <button type="button" class="btn-secondary" id="mark-all-read-btn" style="display:none;">Mark all read</button>
+          </div>
+          <p id="enable-notifications-row" class="notif-enable-row" style="display:none;">
+            <span>Get notified about check-ins, leave, and payroll updates.</span>
+            <button type="button" class="btn-secondary" id="enable-notifications-btn">Enable Notifications</button>
+          </p>
+          <div id="notifications-list">Loading...</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== Apply Leave modal ===== -->
+  <div class="modal-overlay" id="leave-modal-overlay">
+    <div class="modal-box">
+      <h2>Apply for Leave</h2>
+      <div class="alert alert-error" id="leave-form-error"></div>
+      <form id="leave-form">
+        <div class="form-group">
+          <label for="leave-type-select">Leave Type *</label>
+          <select id="leave-type-select" required></select>
+        </div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="leave-start-date">Start Date *</label>
+            <input type="date" id="leave-start-date" required />
+          </div>
+          <div class="form-group">
+            <label for="leave-end-date">End Date *</label>
+            <input type="date" id="leave-end-date" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="leave-reason">Reason *</label>
+          <textarea id="leave-reason" rows="3" required maxlength="500" style="width:100%; padding:10px; border:1px solid #d7dce1; border-radius:6px; font-family:inherit;"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="leave-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;" id="leave-modal-save">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Edit Personal Details modal ===== -->
+  <div class="modal-overlay" id="edit-profile-modal-overlay">
+    <div class="modal-box">
+      <h2>Personal Details</h2>
+      <div class="alert alert-error" id="edit-profile-form-error"></div>
+      <form id="edit-profile-form">
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="profile-dob">Date of Birth</label>
+            <input type="date" id="profile-dob" />
+          </div>
+          <div class="form-group">
+            <label for="profile-email">Email</label>
+            <input type="email" id="profile-email" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="profile-emergency-name">Emergency Contact Name</label>
+            <input type="text" id="profile-emergency-name" />
+          </div>
+          <div class="form-group">
+            <label for="profile-emergency-phone">Emergency Contact Phone</label>
+            <input type="text" id="profile-emergency-phone" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="profile-emergency-relation">Emergency Contact Relation</label>
+          <input type="text" id="profile-emergency-relation" placeholder="e.g. Parent, Spouse" />
+        </div>
+
+        <div class="form-group">
+          <label for="profile-address-line1">Address Line 1</label>
+          <input type="text" id="profile-address-line1" />
+        </div>
+        <div class="form-group">
+          <label for="profile-address-line2">Address Line 2</label>
+          <input type="text" id="profile-address-line2" />
+        </div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="profile-address-city">City</label>
+            <input type="text" id="profile-address-city" />
+          </div>
+          <div class="form-group">
+            <label for="profile-address-state">State</label>
+            <input type="text" id="profile-address-state" />
+          </div>
+        </div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="profile-address-postal">Postal Code</label>
+            <input type="text" id="profile-address-postal" />
+          </div>
+          <div class="form-group">
+            <label for="profile-address-country">Country</label>
+            <input type="text" id="profile-address-country" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="edit-profile-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;" id="edit-profile-modal-save">Save Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Check-in / check-out confirmation popup -->
+  <div class="modal-overlay" id="attendance-confirm-modal-overlay">
+    <div class="modal-box attendance-confirm-box" id="attendance-confirm-box">
+      <div class="attendance-confirm-icon" id="attendance-confirm-icon">✓</div>
+      <h2 id="attendance-confirm-title">Checked In!</h2>
+      <img id="attendance-confirm-photo" class="attendance-confirm-photo" alt="Captured selfie" />
+      <p id="attendance-confirm-message" class="attendance-confirm-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" style="width:auto;" id="attendance-confirm-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="active" data-tab="attendance">
+      <span class="bottom-nav-icon"  style="font-size: 17px;">🕒</span>
+      <span class="bottom-nav-label" style="font-size: 17px;">Mark Attendance</span>
+    </button>
+    <button type="button" data-tab="leave">
+      <span class="bottom-nav-icon "  style="font-size: 17px;">📝</span>
+      <span class="bottom-nav-label"  style="font-size: 17px;">Leave</span>
+    </button>
+    <button type="button" data-tab="profile">
+      <span class="bottom-nav-icon"  style="font-size: 17px;">👤</span>
+      <span class="bottom-nav-label"  style="font-size: 17px;">Profile</span>
+    </button>
+  </nav>
+
+  <script src="/js/authClient.js"></script>
+  <script src="/js/pwaClient.js"></script>
+  <script src="/js/dashboardPage.js"></script>
+  <script src="/js/attendancePage.js"></script>
+  <script src="/js/leavePage.js"></script>
+  <script src="/js/salaryPage.js"></script>
+  <script src="/js/notificationsPage.js"></script>
+  <script src="/js/profilePage.js"></script>
+</body>
+</html>

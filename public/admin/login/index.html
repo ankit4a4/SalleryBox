@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login · SalleryBox</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="manifest" href="../../manifest-admin.json" />
+  <meta name="theme-color" content="#FF0000" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SalleryBox Admin" />
+</head>
+<body data-portal="admin" data-allow-setup="false">
+  <div class="auth-shell">
+    <aside class="auth-brand">
+      <div>
+        <div class="auth-brand-mark">SB</div>
+        <div class="auth-brand-title">Run your workforce from one dashboard.</div>
+        <p class="auth-brand-sub">Employees, attendance, leave, and payroll — manage all of it in one place.</p>
+      </div>
+      <div class="auth-brand-foot"><span>Admin access only</span></div>
+    </aside>
+  <main class="auth-container">
+    <h1>Admin Portal</h1>
+    <p class="auth-subtitle">Sign in with your SalleryBox administrator account</p>
+    <button type="button" class="btn-outline btn-install" id="install-app-btn" style="display:none; margin-bottom:16px;">Install App</button>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab-btn active" data-tab="login">Log In</button>
+      <button type="button" class="auth-tab-btn" data-tab="forgot">Forgot Password</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <section class="auth-panel active" data-panel="login">
+      <div class="alert alert-error"></div>
+      <div class="alert alert-success"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-mobile">Mobile Number</label>
+          <input type="tel" id="login-mobile" name="mobile" placeholder="+911234567890" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" required />
+        </div>
+        <button type="submit" class="btn-primary">Log In</button>
+      </form>
+      <div class="auth-links-row">
+        <button type="button" data-switch-tab="forgot">Forgot password?</button>
+        <span></span>
+      </div>
+    </section>
+
+    <!-- FORGOT PASSWORD PANEL -->
+    <section class="auth-panel" data-panel="forgot">
+      <div class="alert alert-error"></div>
+      <div class="alert alert-success"></div>
+      <div class="alert alert-info"></div>
+
+      <div class="auth-step active" data-step="mobile">
+        <form id="forgot-mobile-form">
+          <div class="form-group">
+            <label for="forgot-mobile">Mobile Number</label>
+            <input type="tel" id="forgot-mobile" name="mobile" placeholder="+911234567890" required />
+          </div>
+          <button type="submit" class="btn-primary">Continue</button>
+        </form>
+      </div>
+
+      <div class="auth-step" data-step="password">
+        <form id="forgot-password-form">
+          <div class="form-group">
+            <label for="forgot-password">New Password (4 digits)</label>
+            <input type="password" id="forgot-password" name="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required />
+          </div>
+          <div class="form-group">
+            <label for="forgot-confirm-password">Confirm New Password</label>
+            <input type="password" id="forgot-confirm-password" name="confirmPassword" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required />
+          </div>
+          <button type="submit" class="btn-primary">Reset Password</button>
+        </form>
+      </div>
+
+      <div class="auth-links-row">
+        <button type="button" data-switch-tab="login">Back to Log In</button>
+        <span></span>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script src="/js/authClient.js"></script>
+  <script src="/js/pwaClient.js"></script>
+  <script src="/js/authPage.js"></script>
+</body>
+</html>
