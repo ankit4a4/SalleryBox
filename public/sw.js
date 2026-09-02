@@ -11,7 +11,7 @@
  *   another user's cached response.
  */
 
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const APP_SHELL_CACHE = `sallerybox-app-shell-${CACHE_VERSION}`;
 
 const APP_SHELL_URLS = [
