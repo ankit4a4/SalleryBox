@@ -11,8 +11,8 @@
  *   another user's cached response.
  */
 
-const CACHE_VERSION = 'v5';
-const APP_SHELL_CACHE = `sallerybox-app-shell-${CACHE_VERSION}`;
+const CACHE_VERSION = 'v6';
+const APP_SHELL_CACHE = `salarybox-app-shell-${CACHE_VERSION}`;
 
 const APP_SHELL_URLS = [
   '/manifest.json',
@@ -41,7 +41,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('sallerybox-app-shell-') && key !== APP_SHELL_CACHE)
+            .filter((key) => key.startsWith('salarybox-app-shell-') && key !== APP_SHELL_CACHE)
             .map((key) => caches.delete(key))
         )
       )
@@ -96,7 +96,7 @@ self.addEventListener('push', (event) => {
     payload.body = event.data ? event.data.text() : '';
   }
 
-  const title = payload.title || 'SalleryBox';
+  const title = payload.title || 'salaryBox';
   const options = {
     body: payload.body || '',
     icon: '/icons/icon-192.png',

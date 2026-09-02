@@ -1,7 +1,7 @@
 {
-  "name": "sallerybox",
+  "name": "salarybox",
   "version": "1.0.0",
-  "description": "SalleryBox - single-company workforce management and payroll PWA",
+  "description": "salaryBox - single-company workforce management and payroll PWA",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

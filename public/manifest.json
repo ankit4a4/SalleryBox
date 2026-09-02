@@ -1,6 +1,6 @@
 {
-  "name": "SalleryBox",
-  "short_name": "SalleryBox",
+  "name": "salaryBox",
+  "short_name": "salaryBox",
   "description": "Attendance, leave, and payroll management for employees.",
   "start_url": "/dashboard",
   "scope": "/",

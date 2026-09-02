@@ -1,1 +1,1 @@
-# SalleryBox
+# salaryBox

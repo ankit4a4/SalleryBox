@@ -1,5 +1,5 @@
 {
-  "name": "SalleryBox Admin",
+  "name": "salaryBox Admin",
   "short_name": "SB Admin",
   "description": "Manage employees, attendance, leave, and payroll for your company.",
   "start_url": "/admin/dashboard",
